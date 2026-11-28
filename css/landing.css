@@ -9,8 +9,9 @@
   background-color: var(--home-bg) !important;
   background-image:
     linear-gradient(rgba(139, 165, 211, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 165, 211, 0.025) 1px, transparent 1px) !important;
-  background-size: 24px 24px !important;
+    linear-gradient(90deg, rgba(139, 165, 211, 0.025) 1px, transparent 1px),
+    radial-gradient(ellipse at 74% 38%, rgba(55, 200, 148, 0.1), transparent 34%) !important;
+  background-size: 24px 24px, 24px 24px, auto !important;
   color: #f0f3fa;
   font-family: var(--rlxp-font-body);
 }
@@ -149,6 +150,16 @@
   border: 1px solid var(--home-border);
   background: var(--home-panel);
   box-shadow: 5px 5px 0 rgba(5, 8, 15, 0.5);
+}
+
+.player-illustration {
+  position: absolute;
+  top: 54px;
+  right: 12px;
+  width: 112px;
+  height: 112px;
+  opacity: 0.88;
+  pointer-events: none;
 }
 
 .player-card-top,
@@ -307,6 +318,12 @@
   .home-player-card {
     width: min(100%, 380px);
     justify-self: center;
+  }
+
+  .player-illustration {
+    right: 8px;
+    width: 104px;
+    height: 104px;
   }
 
   .home-features {
