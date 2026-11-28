@@ -94,6 +94,22 @@ function addLogoutButton() {
   if (settingsLogout) settingsLogout.addEventListener("click", logout);
 }
 
+function addChatbotNavigation() {
+  document.querySelectorAll("#mobileNav .offcanvas-body nav, aside nav").forEach((nav) => {
+    if (nav.querySelector('a[href="chatbot.html"]')) return;
+
+    const link = document.createElement("a");
+    link.href = "chatbot.html";
+    link.className = "nav-link text-secondary rounded px-3 py-2";
+
+    const icon = document.createElement("span");
+    icon.className = "me-2";
+    icon.textContent = "✧";
+    link.append(icon, document.createTextNode("AI Chatbot"));
+    nav.append(link);
+  });
+}
+
 async function addAdminNavigation(user) {
   const adminRecord = await getDoc(doc(db, "admins", user.uid));
   if (!adminRecord.exists()) return;
@@ -571,6 +587,7 @@ async function refreshData() {
 async function initialize(user) {
   currentUser = user;
   addLogoutButton();
+  addChatbotNavigation();
   setupQuestForm();
   try {
     await addAdminNavigation(user);

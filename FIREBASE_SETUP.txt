@@ -55,3 +55,29 @@ includes profiles whose publicProfile setting is enabled.
 
 Publish the current firestore.rules after deploying these features. Without the
 updated rules, shop purchases and party creation/joining will be denied.
+
+AI chatbot
+----------
+
+The signed-in AI chatbot is html/chatbot.html. It uses Firebase AI Logic with
+the Gemini Developer API and does not require a Gemini API key in browser code.
+AI requests are sent to Google's Gemini service; users should not enter
+passwords or sensitive information into chat.
+
+1. In Firebase Console, open AI Services > AI Logic and choose Get started.
+   Select the Gemini Developer API and complete the setup for this Firebase
+   project. Review the current model quotas and pricing in Firebase before
+   enabling it for users.
+2. Register the web app with Firebase App Check using reCAPTCHA v3. Copy the
+   public reCAPTCHA site key into the `firebase-app-check-site-key` meta tag in
+   html/chatbot.html.
+3. AI Logic setup enforces App Check. For local testing, serve the site from
+   localhost (for example with VS Code Live Server). The chatbot enables the
+   App Check debug provider there. Copy the debug token printed in the
+   browser console into Firebase Console > App Check > Apps > Manage debug
+   tokens. Never commit a debug token or use one in production.
+4. For deployment, register the production hostname with reCAPTCHA and use the
+   matching site key in chatbot.html. Configure and enforce a production
+   App Check provider for the web app.
+5. Sign in, then open AI Chatbot from the player navigation. The chat is held
+   in page memory and is not saved to Firestore.
