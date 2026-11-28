@@ -1,0 +1,57 @@
+Firebase Authentication setup
+=============================
+
+1. In Firebase Console, open Authentication > Sign-in method.
+2. Enable Email/Password. Enable Google too if you want to use Google sign-in.
+3. In Authentication > Settings > Authorized domains, add localhost for local testing.
+4. Serve the project folder through a local web server (for example, VS Code Live Server).
+5. Open html/index.html through that server, then use the create account or sign-in buttons.
+
+The Firebase web configuration, Authentication, Firestore, and Analytics
+initialization are in js/firebase.js. Analytics initializes only in supported
+browsers. Firebase web config is intended for client-side use; never put
+service-account keys in the website. Enable Google Analytics for this Firebase
+project in the Firebase Console to receive analytics events.
+
+Admin control panel
+-------------------
+
+The admin page is html/admin.html. Admin access is based on a Firebase Auth UID
+in the Firestore admins collection, not a username hard-coded in JavaScript.
+Client-side username checks are not secure because visitors can inspect and
+change JavaScript.
+
+1. In Firebase Console, open Firestore Database and create a database.
+2. Open Firestore > Rules. Replace the rules with the contents of firestore.rules
+   and publish them. These rules allow only listed admin UIDs to create quests
+   and update logs. Do not leave Firestore in test mode.
+3. Sign in to the site once using the account you want to make admin.
+4. In Firebase Console > Authentication > Users, copy that account's UID.
+5. In Firestore Data, create a collection named admins. Add a document whose
+   document ID is exactly the copied UID. An empty document is sufficient.
+   The website rules deliberately prevent creating or changing admin records
+   from the browser; use the Firebase Console as the project owner.
+6. Open html/admin.html while signed into that account. Other signed-in users
+   will see an access denied message.
+
+The website's player pages require sign-in. Player profiles are stored at
+users/{UID}; personal quests and immutable completion records are stored in that
+user's quests and completions subcollections. Completing a quest writes its
+completion and progression totals in one Firestore transaction. The security
+rules validate each reward against the original quest and prevent clients from
+editing XP or coins directly. Publish the current firestore.rules after adding
+these features or profile and quest actions will be denied.
+
+Players can create personal quests for their own goals; they award no XP or
+coins. Only admin-created quests award XP and coins. Player levels advance every
+100 XP. Skills and achievements are calculated from the signed-in
+player's saved quest completions and profile. Analytics uses the same completion
+records. The Reward Shop stores purchased cosmetic items in
+users/{UID}/inventory and deducts coins in a Firestore transaction; the security
+rules only permit the listed catalog items and prices. Party Mode stores party
+membership in the parties collection; public parties can be joined, while
+private parties are visible only to their creator. The leaderboard only
+includes profiles whose publicProfile setting is enabled.
+
+Publish the current firestore.rules after deploying these features. Without the
+updated rules, shop purchases and party creation/joining will be denied.
